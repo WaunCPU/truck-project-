@@ -3,6 +3,7 @@ using UnityEngine;
 public class BallPickup : MonoBehaviour
 {
     public float pickupRadius = 2.2f;
+    public KeyCode dropKey = KeyCode.Space;
 
     private Transform storageAnchor;
     private bool stored;
@@ -18,7 +19,16 @@ public class BallPickup : MonoBehaviour
 
     private void Update()
     {
-        if (stored || storageAnchor == null)
+        if (stored)
+        {
+            if (Input.GetKeyDown(dropKey))
+            {
+                Drop();
+            }
+            return;
+        }
+
+        if (storageAnchor == null)
         {
             return;
         }
@@ -40,5 +50,20 @@ public class BallPickup : MonoBehaviour
             0.35f + slot * 0.45f,
             Random.Range(-0.25f, 0.25f));
         transform.localRotation = Quaternion.identity;
+    }
+
+    private void Drop()
+    {
+        stored = false;
+        transform.SetParent(null);
+
+        Vector3 dropPos = storageAnchor.position;
+        if (storageAnchor.parent != null)
+        {
+            dropPos -= storageAnchor.parent.forward * 1.5f;
+        }
+        dropPos.y = 0.4f;
+        transform.position = dropPos;
+        transform.rotation = Quaternion.identity;
     }
 }
