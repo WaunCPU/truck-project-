@@ -13,6 +13,7 @@ A minimal Unity project with a drivable truck and balls it can pick up into its 
 
 - **W / S** or **Up / Down arrows** — drive forward and backward
 - **A / D** or **Left / Right arrows** — steer
+- **Space** — drop the most recently loaded ball behind the truck
 
 ## How it works
 
