@@ -9,6 +9,11 @@ A minimal Unity project with a drivable truck and balls it can pick up into its 
 3. Open the scene at `Assets/Scenes/Main.unity`.
 4. Press **Play**.
 
+## Scenes
+
+- `Assets/Scenes/Main.unity` — original version: balls teleport into the truck bed when the truck gets close (Space drops them)
+- `Assets/Scenes/PhysicsTruck.unity` — physics version: a bigger box truck with real colliders; balls are dynamic rigidbodies that roll and get scooped into the open box bed
+
 ## Controls
 
 - **W / S** or **Up / Down arrows** — drive forward and backward
